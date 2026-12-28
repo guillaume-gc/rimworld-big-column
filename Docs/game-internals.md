@@ -31,4 +31,4 @@ The same check, `ProcessRoofHolderDespawned`, also runs once for each roofed cel
 
 ## Ring
 
-The game draws a ring around a selected building, or one about to be placed, from `specialDisplayRadius` in its def: 6.9 for the column. The mod changes this value to match the setting.
+The game draws a ring around a selected building, or one about to be placed, from `specialDisplayRadius` in its def: 6.9 for the column. The mod changes this value to match the setting. The game cannot draw a ring of 80 tiles or more: it logs an error instead.

@@ -27,6 +27,13 @@ public class BigColumnMod : Mod
         float sliderTiles = listing.Slider(Settings.ReachTiles, Reach.VanillaTiles, Reach.MaxTiles);
         Settings.ReachTiles = Mathf.RoundToInt(sliderTiles);
 
+        if (Settings.ReachTiles > Reach.MaxAdvisedTiles)
+        {
+            GUI.color = Color.yellow;
+            listing.Label("BigColumn.LongReachWarning".Translate(Reach.MaxAdvisedTiles));
+            GUI.color = Color.white;
+        }
+
         listing.Label("BigColumn.LowerWarning".Translate());
         listing.GapLine();
 

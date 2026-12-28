@@ -24,3 +24,4 @@ Not tested yet.
 | 8. Lower distance | not run |
 | 9. Setting kept | not run |
 | 10. Gravship | not run |
+| 11. Very long distance | not run |

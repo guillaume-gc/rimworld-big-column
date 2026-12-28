@@ -7,7 +7,7 @@ namespace BigColumn.Tests;
 
 public class ColumnSupportTests
 {
-    private const int MapSize = 60;
+    private const int MapSize = 140;
     private const int Centre = MapSize / 2;
 
     // A map that is entirely roofed, with nothing to hold the roof.
@@ -46,6 +46,8 @@ public class ColumnSupportTests
     [InlineData(12, 11, false)]
     [InlineData(12, 12, true)]
     [InlineData(13, 12, false)]
+    [InlineData(64, 64, true)]
+    [InlineData(65, 64, false)]
     public void CellInLineWithAColumn_IsSupportedWithinReach(int distance, int reachTiles, bool expected)
     {
         FakeMap map = MapWithColumn();

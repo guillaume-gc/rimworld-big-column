@@ -2,7 +2,7 @@
 
 Columns can support the roof further away. Their size does not change.
 
-In the vanilla game, a column supports the roof up to 6 tiles away. This mod lets you raise this distance up to 12 tiles, for every roof, including overhead mountain and thin rock roof. Nothing changes until you raise it.
+In the vanilla game, a column supports the roof up to 6 tiles away. This mod lets you raise this distance up to 64 tiles, for every roof, including overhead mountain and thin rock roof. Nothing changes until you raise it.
 
 ## Compatibility
 
@@ -24,7 +24,9 @@ If the game was running, restart it.
 
 ## Behaviour
 
-The distance is in Options > Mod options > Big Column: from 6 tiles, the default, to 12. At 6 tiles, everything works as in the vanilla game.
+The distance is in Options > Mod options > Big Column: from 6 tiles, the default, to 64. At 6 tiles, everything works as in the vanilla game.
+
+Above 12 tiles, the settings show a warning: removing a column can freeze the game for a moment, a lot of roof can collapse at once, and mods that predict collapses may not look that far.
 
 - Only columns support the roof further away. Walls, doors and rock keep their vanilla distance.
 - The other rules do not change: the roof must be continuous between the column and the place it supports.

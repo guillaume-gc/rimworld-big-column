@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <BigColumn.SettingsCategory>Big Column</BigColumn.SettingsCategory>
-  <!-- {0} is a whole number of tiles, from 6 to 12. -->
+  <!-- {0} is a whole number of tiles, from 6 to 64. -->
   <BigColumn.Reach>Les colonnes soutiennent le toit jusqu'à {0} cases</BigColumn.Reach>
   <BigColumn.Reach.Tooltip>S'applique à tous les toits, y compris sous la montagne. Dans le jeu de base, cette distance est de 6 cases.\n\nLes murs, les portes et la roche gardent toujours leur distance du jeu de base.</BigColumn.Reach.Tooltip>
+  <!-- {0} is the longest distance without this warning, 12. -->
+  <BigColumn.LongReachWarning>Au-delà de {0} cases, retirer une colonne peut figer le jeu un instant, et beaucoup de toit peut s'effondrer d'un coup. Les mods qui prévoient les effondrements peuvent ne pas regarder aussi loin.</BigColumn.LongReachWarning>
   <BigColumn.LowerWarning>Avant de réduire cette distance ou de retirer le mod, ajoutez des colonnes là où le toit en a besoin. Un toit trop loin d'un support tient d'abord, mais peut s'effondrer quand un support proche est retiré.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Rétablir les réglages par défaut</BigColumn.RestoreDefaults>
 </LanguageData>

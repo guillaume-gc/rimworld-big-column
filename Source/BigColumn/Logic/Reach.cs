@@ -4,7 +4,12 @@ namespace BigColumn.Logic;
 public static class Reach
 {
     public const int VanillaTiles = 6;
-    public const int MaxTiles = 12;
+
+    // Beyond this, the settings show a warning.
+    public const int MaxAdvisedTiles = 12;
+
+    // The game cannot draw a ring of 80 tiles or more.
+    public const int MaxTiles = 64;
 
     public const float VanillaRadius = 6.9f;
 

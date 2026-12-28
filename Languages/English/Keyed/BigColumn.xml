@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <BigColumn.SettingsCategory>Big Column</BigColumn.SettingsCategory>
-  <!-- {0} is a whole number of tiles, from 6 to 12. -->
+  <!-- {0} is a whole number of tiles, from 6 to 64. -->
   <BigColumn.Reach>Columns support the roof up to {0} tiles away</BigColumn.Reach>
   <BigColumn.Reach.Tooltip>Applies to every roof, including overhead mountain. In the vanilla game, this is 6 tiles.\n\nWalls, doors and rock always keep their vanilla distance.</BigColumn.Reach.Tooltip>
+  <!-- {0} is the longest distance without this warning, 12. -->
+  <BigColumn.LongReachWarning>Above {0} tiles, removing a column can freeze the game for a moment, and a lot of roof can collapse at once. Mods that predict collapses may not look that far.</BigColumn.LongReachWarning>
   <BigColumn.LowerWarning>Before lowering this distance or removing the mod, add columns where the roof needs them. Roof that is too far from a support stays up at first, but can collapse when a support near it is removed.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Restore default settings</BigColumn.RestoreDefaults>
 </LanguageData>

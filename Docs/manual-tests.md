@@ -23,3 +23,4 @@ Run them before a release, and after an update of RimWorld. Write the results in
 8. **Lower distance.** After test 7, set 6 tiles: nothing collapses at once. Mine rock at the edge of the room: the overhead mountain near it that is too far from a support collapses.
 9. **Setting kept.** Set 10 tiles and restart the game: the setting and the ring are still at 10 tiles.
 10. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
+11. **Very long distance.** The settings show a warning from 13 tiles, and not at 12. With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
