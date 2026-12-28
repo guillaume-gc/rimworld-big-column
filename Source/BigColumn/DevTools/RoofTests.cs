@@ -132,8 +132,9 @@ public static class RoofTests
             return false;
         }
 
-        ColonistSetup.Reset(map);
+        // Before setting up the colonists, because some can come out of what the site deletes.
         TestSite site = TestSite.Create(map);
+        ColonistSetup.Reset(map);
         BigColumnMod.UseTestSettings(test.ReachTiles);
         test.SetUp(site);
         if (work != null)

@@ -143,7 +143,7 @@ public sealed class TestSite
 
     private IntVec3 Cell(int x, int z) => center + new IntVec3(x, 0, z);
 
-    // Deletes everything on the site, except creatures. The roof goes first, so that it does not collapse.
+    // Deletes everything on the site, except creatures, even those inside what is deleted. The roof goes first, so that it does not collapse.
     private void Clear()
     {
         HashSet<IntVec3> markedBefore = map.roofCollapseBuffer.CellsMarkedToCollapse.ToHashSet();
@@ -156,6 +156,9 @@ public sealed class TestSite
             map.designationManager.TryRemoveDesignation(cell, DesignationDefOf.Mine);
             cell.GetZone(map)?.RemoveCell(cell);
         }
+
+        // Before deleting anything: the game destroys what a container holds with it.
+        List<Pawn> occupants = TakeOutOccupants();
 
         // Some things of the map, such as steam geysers, cannot be destroyed otherwise.
         Thing.allowDestroyNonDestroyable = true;
@@ -175,6 +178,10 @@ public sealed class TestSite
         }
 
         temporaryColumns.Clear();
+        foreach (Pawn occupant in occupants)
+        {
+            GenSpawn.Spawn(occupant, Cell(Radius, 0), map);
+        }
 
         // What a test marked to collapse stays marked until the game is unpaused: it must not fall in the next test. Nor must
         // the roof next to the site, if something that was deleted supported it.
@@ -182,8 +189,33 @@ public sealed class TestSite
             cell => rect.Contains(cell) || !markedBefore.Contains(cell));
     }
 
+    // The living creatures in drop pods, caskets and any other container of the site.
+    private List<Pawn> TakeOutOccupants()
+    {
+        var occupants = new List<Pawn>();
+        var contents = new List<Thing>();
+        foreach (Thing thing in Rect.SelectMany(cell => cell.GetThingList(map)).Where(IsDeleted).Distinct())
+        {
+            // What a creature carries stays with it. The game empties the list first.
+            if (thing is IThingHolder container and not Corpse)
+            {
+                ThingOwnerUtility.GetAllThingsRecursively(container, contents, passCheck: holder => holder is not (Pawn or Corpse));
+                occupants.AddRange(contents.OfType<Pawn>().Where(pawn => !pawn.Dead));
+            }
+        }
+
+        foreach (Pawn occupant in occupants)
+        {
+            occupant.holdingOwner?.Remove(occupant);
+        }
+
+        return occupants;
+    }
+
+    // A pod that is still falling would land on the test.
     private static bool IsDeleted(Thing thing) =>
         thing.def.IsBlueprint
+        || thing is DropPodIncoming
         || thing.def.category is ThingCategory.Building or ThingCategory.Item or ThingCategory.Plant or ThingCategory.Filth;
 
     // Nothing can be built on water or mud, and fog would hide the test.
