@@ -43,6 +43,8 @@ Remove any other copy of the mod from that folder first. If a `BigColumn` folder
 
 Enable Harmony and Big Column in the mod list, then run the tests of [Docs/manual-tests.md](Docs/manual-tests.md).
 
+In development mode, the mod's settings (Options > Mod options > Big Column) have an "Open the test tools" button. It only works in a game with a map. The window has a button for most tests, which sets up its situation and shows the expected result, and one that resets everything. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
+
 ## Reading the game's code
 
 The game's code is needed to check what the patches rely on. Decompile only the types you need, outside the repository, and never commit the result.

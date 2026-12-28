@@ -19,9 +19,9 @@ Not tested yet.
 | 3. Building roof | not run |
 | 4. Column removed | not run |
 | 5. Wall instead of a column | not run |
-| 6. Column damaged | not run |
-| 7. Overhead mountain | not run |
-| 8. Lower distance | not run |
-| 9. Setting kept | not run |
+| 6. Overhead mountain | not run |
+| 7. Lower distance | not run |
+| 8. Smarter Deconstruction: mining | not run |
+| 9. Smarter Deconstruction: column | not run |
 | 10. Gravship | not run |
 | 11. Very long distance | not run |
