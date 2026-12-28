@@ -8,7 +8,7 @@ Run them before a release, and after an update of RimWorld. Write the results in
 
 - Use a test colony: the test tools change the colonists and the map. Launching the game with the `-quicktest` argument starts one directly.
 - Turn development mode on, and keep the debug log open (the bug icon): nothing may log an error.
-- Run tests 1 to 7 without Smarter Deconstruction and Mining, then enable it for tests 8 and 9. They need a version that uses the distance of the game, such as [this fork](https://github.com/guillaume-gc/SmarterDeconstructionAndMining/tree/use-game-roof-support-check), with its default settings.
+- No other mod than Harmony is needed. Smarter Deconstruction and Mining is optional: it only adds tests 8 to 10, and the others give the same result with it. Use a version that takes the distance of the game into account, such as [this fork](https://github.com/guillaume-gc/SmarterDeconstructionAndMining/tree/use-game-roof-support-check), with its default settings. With another version, tests 6, 8 and 9 fail.
 - Open the test tools with the button in Options > Mod options > Big Column. The button is only shown in development mode.
 
 ## Tests
@@ -22,17 +22,18 @@ The tests run one at a time, and use their own distance, which is never saved. I
 3. **Building roof.** At 10 tiles, colonists build roof up to the ring, and never outside it, although it is planned there too.
 4. **Column removed.** At 10 tiles, the column disappears: all the roof collapses, up to the edge of its ring, except within 6 tiles of the wall on the left.
 5. **Wall instead of a column.** At 10 tiles, with a wall in the middle, the columns disappear: only the roof within 6 tiles of the wall stays, as in the vanilla game.
-6. **Overhead mountain.** At 10 tiles, colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined.
+6. **Overhead mountain.** At 10 tiles, colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined. They do not remove any roof first.
 7. **Lower distance.** The distance has just been lowered from 10 to 6 tiles: nothing collapses at first. The wall on the right then disappears: the roof near it and outside the ring collapses. The rest stays, also outside the ring.
-8. **Smarter Deconstruction: mining.** As test 6, with this mod: colonists mine at once. They do not remove any roof first, no order is canceled, and nothing collapses.
-9. **Smarter Deconstruction: column.** At 10 tiles, the column is marked to be deconstructed. A colonist first removes the end of the roof on the right, which only the column supports, then deconstructs the column. Nothing collapses.
+8. **Smarter Deconstruction: column.** Optional. At 10 tiles, the column is marked to be deconstructed. A colonist first removes the end of the roof on the right, which only the column supports, then deconstructs the column. Nothing collapses.
+9. **Smarter Deconstruction: thin roof.** Optional. At 10 tiles, only the rock on the right supports the end of the thin rock roof, outside the ring. A colonist first removes this end, then mines the rock. Nothing collapses.
+10. **Smarter Deconstruction: mountain.** Optional. As test 9, but under overhead mountain: a message says that the colonist cannot mine the rock, and its order is canceled. The rock stays, and nothing collapses. If the settings of that mod allow removing thick roofs, the result is that of test 9. Do not order a colonist to mine this rock from the right-click menu: that mod then lets the mountain collapse.
 
-Tests 8 and 9 are greyed out without Smarter Deconstruction and Mining, and their tooltip says why.
+Tests 8 to 10 are greyed out without Smarter Deconstruction and Mining, and their tooltip says why.
 
 These two need too much room, or a gravship, to have a button:
 
-10. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
-11. **Very long distance.** With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
+11. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
+12. **Very long distance.** With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
