@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Source/BigColumn/BigColumn.csproj" />
+  <Project Path="Source/BigColumn.Tests/BigColumn.Tests.csproj" />
+</Solution>
