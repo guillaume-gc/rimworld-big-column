@@ -12,6 +12,9 @@ public class BigColumnMod : Mod
     // The player's settings, which the game saves.
     private static BigColumnSettings playerSettings;
 
+    // The player's distance when the settings window was last closed, to tell when it is being lowered.
+    private int savedReachTiles;
+
     // The settings of the test tools, never saved. Null when they are not used.
     private static BigColumnSettings testSettings;
 
@@ -21,6 +24,7 @@ public class BigColumnMod : Mod
     public BigColumnMod(ModContentPack content) : base(content)
     {
         playerSettings = GetSettings<BigColumnSettings>();
+        savedReachTiles = playerSettings.ReachTiles;
     }
 
     // Replaces the settings that apply, until DropTestSettings.
@@ -56,12 +60,14 @@ public class BigColumnMod : Mod
 
         if (Settings.ReachTiles > Reach.MaxAdvisedTiles)
         {
-            GUI.color = Color.yellow;
-            listing.Label("BigColumn.LongReachWarning".Translate(Reach.MaxAdvisedTiles));
-            GUI.color = Color.white;
+            DoWarning(listing, "BigColumn.LongReachWarning".Translate(Reach.MaxAdvisedTiles));
         }
 
-        listing.Label("BigColumn.LowerWarning".Translate());
+        if (Settings.ReachTiles < savedReachTiles)
+        {
+            DoWarning(listing, "BigColumn.LowerWarning".Translate(savedReachTiles));
+        }
+
         listing.GapLine();
 
         if (listing.ButtonText("BigColumn.RestoreDefaults".Translate()))
@@ -82,6 +88,14 @@ public class BigColumnMod : Mod
     public override void WriteSettings()
     {
         base.WriteSettings();
+        savedReachTiles = playerSettings.ReachTiles;
         Columns.UpdateRings();
+    }
+
+    private static void DoWarning(Listing_Standard listing, string text)
+    {
+        GUI.color = Color.yellow;
+        listing.Label(text);
+        GUI.color = Color.white;
     }
 }

@@ -38,7 +38,7 @@ Columns of other mods count too, if they support the roof and do not block the w
 
 ### Before lowering the distance or removing the mod
 
-Add columns first, where the roof needs them.
+Add columns first, where the roof needs them. The settings show a warning while you lower the distance.
 
 Roof that is now too far from a support stays up at first, but the game checks it again when a support near it is removed, for example when a wall is deconstructed or rock is mined. It can then collapse, and overhead mountain kills what is under it.
 
