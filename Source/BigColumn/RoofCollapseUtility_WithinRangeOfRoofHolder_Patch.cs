@@ -18,7 +18,7 @@ public static class RoofCollapseUtility_WithinRangeOfRoofHolder_Patch
         }
 
         int reachTiles = BigColumnMod.Settings.ReachTiles;
-        if (reachTiles > Reach.VanillaTiles)
+        if (reachTiles > Reach.VanillaTiles && Columns.AnyWithinReach(c, map, reachTiles))
         {
             var roofMap = new GameRoofMap(map, assumeNonNoRoofCellsAreRoofed);
             __result = ColumnSupport.IsSupported(roofMap, c.x, c.z, reachTiles);

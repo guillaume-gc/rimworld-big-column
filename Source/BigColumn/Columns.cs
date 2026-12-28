@@ -24,6 +24,26 @@ public static class Columns
 
     public static bool IsColumn(ThingDef def) => Defs.Contains(def);
 
+    // Quick check before the search, which is slow when it finds nothing. It ignores the roof, so it can only rule columns out.
+    public static bool AnyWithinReach(IntVec3 cell, Map map, int reachTiles)
+    {
+        float radius = Reach.Radius(reachTiles);
+        foreach (ThingDef def in Defs)
+        {
+            List<Thing> columns = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < columns.Count; i++)
+            {
+                IntVec3 offset = cell - columns[i].OccupiedRect().ClosestCellTo(cell);
+                if (Reach.IsWithin(offset.x, offset.z, radius))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     // The game draws this ring when a column is selected or about to be placed.
     internal static void UpdateRings()
     {
