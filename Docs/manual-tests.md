@@ -8,7 +8,7 @@ Run them before a release, and after an update of RimWorld. Write the results in
 
 - Use a test colony: the test tools change the colonists, and delete everything in the center of the map, including the buildings and items of the colony. Launching the game with the `-quicktest` argument starts one directly.
 - Turn development mode on, and keep the debug log open (the bug icon): nothing may log an error.
-- No other mod than Harmony is needed. Smarter Deconstruction and Mining is optional: it only adds tests 7 and 8, and the others give the same result with it. Use a version that takes the distance of the game into account, such as [this fork](https://github.com/guillaume-gc/SmarterDeconstructionAndMining/tree/use-game-roof-support-check), with its default settings. With another version, tests 6, 7 and 8 fail.
+- No other mod than Harmony is needed. Smarter Deconstruction and Mining is optional: it only adds tests 7 to 9, and the others give the same result with it. Use a version that takes the distance of the game into account, such as [this fork](https://github.com/guillaume-gc/SmarterDeconstructionAndMining/tree/use-game-roof-support-check), with its default settings. With another version, tests 6 to 9 fail.
 - Open the test tools with the button in Options > Mod options > Big Column. The button is only shown in development mode.
 
 ## Tests
@@ -25,13 +25,14 @@ The tests run one at a time, and use their own distance, which is never saved. I
 6. **Overhead mountain.** At 10 tiles, colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined. They do not remove any roof first.
 7. **Smarter Deconstruction: column.** Optional. At 10 tiles, the column is marked to be deconstructed. A colonist first removes the end of the roof on the right, which only the column supports, then deconstructs the column. Nothing collapses.
 8. **Smarter Deconstruction: mining.** Optional. At 10 tiles, a colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.
+9. **Smarter Deconstruction: prevented.** Optional. At 10 tiles, under overhead mountain, colonists mine the rock on the left, inside the ring. A message says that they cannot mine the one on the right, outside the ring, and its order is canceled. Nothing collapses. Do not order a colonist to mine it from the right-click menu: that mod then lets the roof collapse.
 
-Tests 7 and 8 are greyed out without Smarter Deconstruction and Mining, and their tooltip says why.
+Tests 7 to 9 are greyed out without Smarter Deconstruction and Mining, and their tooltip says why.
 
 These two need too much room, or a gravship, to have a button:
 
-9. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
-10. **Very long distance.** With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
+10. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
+11. **Very long distance.** With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 

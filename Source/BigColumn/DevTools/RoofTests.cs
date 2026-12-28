@@ -107,6 +107,21 @@ public static class RoofTests
             Work = () => WorkTypeDefOf.Mining,
             NeedsSmarterDeconstruction = true,
         },
+
+        // Two rocks at the ends of a strip of roof. The column supports the left end without the rock, but not the right end.
+        // With the vanilla distance, the other mod would prevent the mining of both.
+        new("BigColumn.Test.SmarterPrevented", "BigColumn.Test.SmarterPrevented.Expected", LongReach,
+            site =>
+            {
+                site.SpawnSelectedColumn();
+                site.SpawnRockToMine(-LongReach, 0);
+                site.SpawnRockToMine(TestSite.RoofRadius, 0);
+                site.SpawnRoof(RoofDefOf.RoofRockThick, (x, z) => x >= -LongReach && z is >= -1 and <= 1);
+            })
+        {
+            Work = () => WorkTypeDefOf.Mining,
+            NeedsSmarterDeconstruction = true,
+        },
     ];
 
     // Returns false when the test cannot start.

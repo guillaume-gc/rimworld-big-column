@@ -22,5 +22,6 @@ Not tested yet.
 | 6. Overhead mountain | not run |
 | 7. Smarter Deconstruction: column (optional) | not run |
 | 8. Smarter Deconstruction: mining (optional) | not run |
-| 9. Gravship | not run |
-| 10. Very long distance | not run |
+| 9. Smarter Deconstruction: prevented (optional) | not run |
+| 10. Gravship | not run |
+| 11. Very long distance | not run |
