@@ -43,5 +43,7 @@
   <BigColumn.Test.SmarterMining.Expected>The distance is 10 tiles. A colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. The others also remove roof inside the ring.</BigColumn.Test.SmarterMining.Expected>
   <BigColumn.Test.SmarterPrevented>9. Smarter Deconstruction: prevented</BigColumn.Test.SmarterPrevented>
   <BigColumn.Test.SmarterPrevented.Expected>The distance is 10 tiles, under overhead mountain. Colonists mine the rock on the left, inside the ring. A message says that they cannot mine the one on the right, outside the ring, and its order is canceled. Nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game, with its default settings. The others prevent the mining of both rocks.</BigColumn.Test.SmarterPrevented.Expected>
+  <BigColumn.Test.Gravship>10. Gravship launch</BigColumn.Test.Gravship>
+  <BigColumn.Test.Gravship.Expected>The distance is 10 tiles. The game has just checked all the roof of the map, as it does when a gravship leaves. The roof outside the ring is already gone, without collapsing, even while the game is paused. All the roof inside the ring stays.\n\nNo gravship is needed.</BigColumn.Test.Gravship.Expected>
   <BigColumn.Test.NeedsSmarterDeconstruction>Needs Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>

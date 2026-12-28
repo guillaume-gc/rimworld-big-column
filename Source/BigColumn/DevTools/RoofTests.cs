@@ -122,6 +122,15 @@ public static class RoofTests
             Work = () => WorkTypeDefOf.Mining,
             NeedsSmarterDeconstruction = true,
         },
+
+        // What the game does to the map that a gravship leaves, without a gravship.
+        new("BigColumn.Test.Gravship", "BigColumn.Test.Gravship.Expected", LongReach,
+            site =>
+            {
+                Thing column = site.SpawnSelectedColumn();
+                site.SpawnRoof(RoofDefOf.RoofConstructed, (_, _) => true);
+                RoofCollapseCellsFinder.CheckAndRemoveCollpsingRoofs(column.Map);
+            }),
     ];
 
     // Returns false when the test cannot start.

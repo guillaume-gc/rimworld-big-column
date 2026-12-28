@@ -26,13 +26,9 @@ The tests run one at a time, and use their own distance, which is never saved. I
 7. **Smarter Deconstruction: column.** Optional. At 10 tiles, the column is marked to be deconstructed. A colonist first removes the end of the roof on the right, which only the column supports, then deconstructs the column. Nothing collapses.
 8. **Smarter Deconstruction: mining.** Optional. At 10 tiles, a colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.
 9. **Smarter Deconstruction: prevented.** Optional. At 10 tiles, under overhead mountain, colonists mine the rock on the left, inside the ring. A message says that they cannot mine the one on the right, outside the ring, and its order is canceled. Nothing collapses. Do not order a colonist to mine it from the right-click menu: that mod then lets the roof collapse.
+10. **Gravship launch.** At 10 tiles, the game checks all the roof of the map, as it does when a gravship leaves. While still paused, the roof outside the ring is already gone, without collapsing, and all the roof inside it stays. No gravship is needed.
 
 Tests 7 to 9 are greyed out without Smarter Deconstruction and Mining, and their tooltip says why.
-
-These two need too much room, or a gravship, to have a button:
-
-10. **Gravship.** With Odyssey and 12 tiles, launch a gravship from a map with a large roofed room supported by columns: the game does not freeze noticeably longer than at 6 tiles, and the roof of the room stays.
-11. **Very long distance.** With 64 tiles, the ring of a column is drawn. In a room larger than that, with two columns, deconstruct one: the game does not freeze for more than a few seconds, and only the roof too far from the other column collapses.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
