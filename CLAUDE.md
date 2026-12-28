@@ -15,7 +15,15 @@ Big Column is a RimWorld mod that lets columns support the roof further away. It
 - A mistake can collapse a mountain on a colony, or leave roof up without support. Only add support to what the game decides, never remove any.
 - Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
 - When something is missing, fall back to the vanilla behaviour. Do not hide errors with an empty or catch-all `catch`. A `catch` that cleans up and rethrows is fine.
-- Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `Docs/manual-tests.md`, including the cases that the mod must leave unchanged.
+- Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `Docs/manual-tests.md`.
+- Test that a feature works, and also that it does not break what already existed: the unit tests or the manual tests also cover the vanilla distance, and the cases that the mod must leave unchanged. A new manual test also gets its button in the test tools (`DevTools/`), unless it needs what they cannot set up.
+- Keep the number of manual tests reasonable. Only add one for something important that the player can see, or that has a serious risk of bugs, and that the unit tests cannot cover.
+  - Test each patch or game mechanism once in game, not each variation of it: the unit tests cover the variations.
+  - The result is clear within about a minute, without relying on luck or on reading the log.
+  - Combine checks that share a situation.
+  - When adding a test, review the list, and merge or remove those that have become redundant.
+  - The whole list takes about 30 minutes at most.
+- Only test what this mod decides, not the logic of another mod. A test that needs another mod only runs when that mod is active: for Smarter Deconstruction and Mining, it checks that both agree on the distance.
 
 ## Conventions
 
