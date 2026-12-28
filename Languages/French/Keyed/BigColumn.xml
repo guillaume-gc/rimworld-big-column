@@ -6,8 +6,8 @@
   <BigColumn.Reach.Tooltip>S'applique à tous les toits, y compris sous la montagne. Dans le jeu de base, cette distance est de 6 cases.\n\nLes murs, les portes et la roche gardent toujours leur distance du jeu de base.</BigColumn.Reach.Tooltip>
   <!-- {0} is the longest distance without this warning, 12. -->
   <BigColumn.LongReachWarning>Au-delà de {0} cases, retirer une colonne peut figer le jeu un instant, et beaucoup de toit peut s'effondrer d'un coup. Les mods qui prévoient les effondrements peuvent ne pas regarder aussi loin.</BigColumn.LongReachWarning>
-  <!-- {0} is the saved distance, in tiles. Only shown while the new one is lower. -->
-  <BigColumn.LowerWarning>Moins que les {0} cases d'avant : des toits, y compris sous la montagne, peuvent s'effondrer. Pas tout de suite, mais plus tard, quand un mur, de la roche ou une colonne proche est retiré. Ajoutez d'abord des colonnes là où le toit en a besoin.</BigColumn.LowerWarning>
+  <!-- Only shown while the distance is lower than the saved one. -->
+  <BigColumn.LowerWarning>Réduire la portée des colonnes peut provoquer des effondrements de toit inattendus, y compris sous la montagne. Le jeu ne vérifie un toit que lorsqu'un mur, une colonne ou de la roche à proximité est retiré : cela peut donc arriver bien plus tard. Évitez de la réduire dans une partie en cours.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Rétablir les réglages par défaut</BigColumn.RestoreDefaults>
 
   <!-- Test tools, shown in development mode only. -->

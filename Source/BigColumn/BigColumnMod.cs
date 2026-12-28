@@ -65,7 +65,7 @@ public class BigColumnMod : Mod
 
         if (Settings.ReachTiles < savedReachTiles)
         {
-            DoWarning(listing, "BigColumn.LowerWarning".Translate(savedReachTiles));
+            DoWarning(listing, "BigColumn.LowerWarning".Translate());
         }
 
         listing.GapLine();
