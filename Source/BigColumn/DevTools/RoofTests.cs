@@ -105,13 +105,6 @@ public static class RoofTests
             Next = _ => Remove(),
         },
 
-        // The same situation as Mountain: the other mod must not see a danger where there is none.
-        new("BigColumn.Test.SmarterMining", "BigColumn.Test.SmarterMining.Expected", LongReach, SetUpRockToMine)
-        {
-            Work = () => WorkTypeDefOf.Mining,
-            NeedsSmarterDeconstruction = true,
-        },
-
         // Near the column, a wall supports the roof too. Only the end of the roof, further than the vanilla distance, needs
         // the column.
         new("BigColumn.Test.SmarterDeconstruction", "BigColumn.Test.SmarterDeconstruction.Expected", LongReach,
@@ -124,6 +117,20 @@ public static class RoofTests
             })
         {
             Work = () => WorkTypeDefOf.Construction,
+            NeedsSmarterDeconstruction = true,
+        },
+
+        new("BigColumn.Test.SmarterThinRoof", "BigColumn.Test.SmarterThinRoof.Expected", LongReach,
+            site => SetUpRockThatHoldsTheRoof(site, RoofDefOf.RoofRockThin))
+        {
+            Work = () => WorkTypeDefOf.Mining,
+            NeedsSmarterDeconstruction = true,
+        },
+
+        new("BigColumn.Test.SmarterMountain", "BigColumn.Test.SmarterMountain.Expected", LongReach,
+            site => SetUpRockThatHoldsTheRoof(site, RoofDefOf.RoofRockThick))
+        {
+            Work = () => WorkTypeDefOf.Mining,
             NeedsSmarterDeconstruction = true,
         },
     ];
@@ -226,6 +233,14 @@ public static class RoofTests
         }
 
         site.SpawnRoof(RoofDefOf.RoofRockThick, IsWithinLongReach);
+    }
+
+    // A strip of roof from the column to a rock. Its end is too far from the column: only the rock supports it.
+    private static void SetUpRockThatHoldsTheRoof(TestSite site, RoofDef roof)
+    {
+        site.SpawnSelectedColumn();
+        site.SpawnRockToMine(TestSite.RoofRadius, 0);
+        site.SpawnRoof(roof, (x, z) => x >= 0 && z is >= -1 and <= 1);
     }
 
     private static void Remove()

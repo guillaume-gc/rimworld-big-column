@@ -36,12 +36,14 @@
   <BigColumn.Test.Wall>5. Mur au lieu d'une colonne</BigColumn.Test.Wall>
   <BigColumn.Test.Wall.Expected>La distance est de 10 cases, mais il y a un mur au milieu. Après 3 secondes, les colonnes disparaissent : seul le toit à moins de 6 cases du mur reste, comme dans le jeu de base.</BigColumn.Test.Wall.Expected>
   <BigColumn.Test.Mountain>6. Toit de montagne</BigColumn.Test.Mountain>
-  <BigColumn.Test.Mountain.Expected>La distance est de 10 cases. Des colons minent la roche de droite, sous la montagne : rien ne s'effondre, même une fois toute la roche minée.</BigColumn.Test.Mountain.Expected>
+  <BigColumn.Test.Mountain.Expected>La distance est de 10 cases. Des colons minent la roche de droite, sous la montagne : rien ne s'effondre, même une fois toute la roche minée. Les colons ne retirent pas de toit avant.</BigColumn.Test.Mountain.Expected>
   <BigColumn.Test.Lower>7. Distance réduite</BigColumn.Test.Lower>
   <BigColumn.Test.Lower.Expected>La distance vient d'être réduite de 10 à 6 cases : rien ne s'effondre au début. Après 3 secondes, le mur de droite disparaît : le toit proche de lui et hors du cercle s'effondre. Le reste tient, même hors du cercle.</BigColumn.Test.Lower.Expected>
-  <BigColumn.Test.SmarterMining>8. Smarter Deconstruction : minage</BigColumn.Test.SmarterMining>
-  <BigColumn.Test.SmarterMining.Expected>La distance est de 10 cases. Des colons minent tout de suite la roche de droite : ils ne retirent pas de toit avant, aucun ordre n'est annulé, et rien ne s'effondre.\n\nIl faut une version de Smarter Deconstruction and Mining qui utilise la distance du jeu. Les autres échouent.</BigColumn.Test.SmarterMining.Expected>
-  <BigColumn.Test.SmarterDeconstruction>9. Smarter Deconstruction : colonne</BigColumn.Test.SmarterDeconstruction>
+  <BigColumn.Test.SmarterDeconstruction>8. Smarter Deconstruction : colonne</BigColumn.Test.SmarterDeconstruction>
   <BigColumn.Test.SmarterDeconstruction.Expected>La distance est de 10 cases. Avant de déconstruire la colonne, un colon retire le bout du toit à droite, que seule la colonne soutient. La colonne est ensuite déconstruite, et rien ne s'effondre.\n\nIl faut une version de Smarter Deconstruction and Mining qui utilise la distance du jeu. Avec les autres, le bout du toit s'effondre.</BigColumn.Test.SmarterDeconstruction.Expected>
+  <BigColumn.Test.SmarterThinRoof>9. Smarter Deconstruction : toit fin</BigColumn.Test.SmarterThinRoof>
+  <BigColumn.Test.SmarterThinRoof.Expected>La distance est de 10 cases. Seule la roche de droite soutient le bout du toit de roche fin, hors du cercle. Un colon retire d'abord ce bout, puis mine la roche. Rien ne s'effondre.</BigColumn.Test.SmarterThinRoof.Expected>
+  <BigColumn.Test.SmarterMountain>10. Smarter Deconstruction : montagne</BigColumn.Test.SmarterMountain>
+  <BigColumn.Test.SmarterMountain.Expected>Comme le test 9, mais sous un toit de montagne : un message dit que le colon ne peut pas miner la roche, et son ordre est annulé. La roche reste, et rien ne s'effondre.\n\nSi les réglages de Smarter Deconstruction permettent de retirer les toits épais, le résultat est celui du test 9.</BigColumn.Test.SmarterMountain.Expected>
   <BigColumn.Test.NeedsSmarterDeconstruction>Nécessite Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>
