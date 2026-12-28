@@ -23,7 +23,7 @@ Big Column is a RimWorld mod that lets columns support the roof further away. It
   - Combine checks that share a situation.
   - When adding a test, review the list, and merge or remove those that have become redundant.
   - The whole list takes about 30 minutes at most.
-- Only test what this mod decides, not the logic of another mod. The manual tests do not depend on another mod, whether it is enabled or not. A test about another mod is optional, only runs when that mod is active, and checks what the other tests cannot.
+- Only test what this mod decides, not the logic of another mod. The manual tests do not depend on another mod, whether it is enabled or not. A test about another mod is optional, only runs when that mod is active, and its result depends on the distance of Big Column: if it would be the same at the vanilla distance, it tests the other mod.
 
 ## Conventions
 
