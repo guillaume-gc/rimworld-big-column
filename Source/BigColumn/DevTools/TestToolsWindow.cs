@@ -21,6 +21,10 @@ public class TestToolsWindow : Window
 
     public override Vector2 InitialSize => new(640f, 540f);
 
+    // In the corner, because the camera shows the test in the middle of the screen.
+    protected override void SetInitialSizeAndPosition() =>
+        windowRect = new Rect(5f, 5f, InitialSize.x, InitialSize.y).Rounded();
+
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
 
@@ -75,7 +79,6 @@ public class TestToolsWindow : Window
         if (Button(left, "BigColumn.TestTools.Reset", map))
         {
             currentTest = null;
-            RoofTests.Cancel();
             TestSite.Remove();
             BigColumnMod.UseTestSettings(BigColumnSettings.DefaultReachTiles);
             ColonistSetup.Reset(map, showResult: true);
@@ -108,15 +111,6 @@ public class TestToolsWindow : Window
         listing.End();
     }
 
-    public override void WindowUpdate()
-    {
-        base.WindowUpdate();
-        if (CurrentMap != null)
-        {
-            RoofTests.Update();
-        }
-    }
-
     // What the test added stays on the map until the next test or a reset. Not called when a save is loaded, which removes
     // every window at once: Game_FinalizeInit_Patch ends the test then.
     public override void PostClose()
@@ -129,7 +123,6 @@ public class TestToolsWindow : Window
     internal static void EndTest()
     {
         currentTest = null;
-        RoofTests.Cancel();
         BigColumnMod.DropTestSettings();
     }
 

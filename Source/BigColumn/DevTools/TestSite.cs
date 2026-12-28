@@ -19,6 +19,9 @@ public sealed class TestSite
     // The game does not let anyone build near the edge of the map.
     private const int MinDistanceToMapEdge = Radius + 10;
 
+    // Half of the height that the camera shows, in tiles: the site is then next to the window of the test tools, not under it.
+    private const float CameraSize = 24f;
+
     // Looking at one cell out of this many, in each direction, is enough to find a center.
     private const int SearchStep = 3;
 
@@ -38,6 +41,9 @@ public sealed class TestSite
         this.center = center;
     }
 
+    // The map can be gone, or belong to a game that is no longer played.
+    public bool IsOnMap => Find.Maps.Contains(map);
+
     private CellRect Rect => CellRect.CenteredOn(center, Radius);
 
     // Removes the previous site, and prepares a new one. Returns null, after telling the player why, when there is no room.
@@ -53,15 +59,16 @@ public sealed class TestSite
         current = new TestSite(map, center);
         current.Clear();
         Find.PlaySettings.showRoofOverlay = true;
+        // Closes the world view if needed, then zooms so that the whole site is visible.
         CameraJumper.TryJump(center, map);
+        Find.CameraDriver.PanToMapLocAndSize(center.ToVector3Shifted(), CameraSize);
         return current;
     }
 
     // Removes everything that the running or last test added to its map.
     public static void Remove()
     {
-        // The map can be gone, or belong to a game that is no longer played.
-        if (current != null && Find.Maps.Contains(current.map))
+        if (current is { IsOnMap: true })
         {
             current.Clear();
         }
@@ -165,6 +172,10 @@ public sealed class TestSite
 
         buildings.Clear();
         temporaryColumns.Clear();
+
+        // What a test marked to collapse stays marked until the game is unpaused: it must not fall in the next test.
+        CellRect rect = Rect;
+        map.roofCollapseBuffer.CellsMarkedToCollapse.RemoveAll(cell => rect.Contains(cell));
 
         // Also what the tests leave: the chunks of the mined rock, and the rubble of the collapsed roof.
         foreach (IntVec3 cell in Rect)

@@ -19,9 +19,6 @@ public sealed class RoofTest(string labelKey, string expectedKey, int reachTiles
 
     public Action<TestSite> SetUp => setUp;
 
-    // What the test does by itself, once, after a short time, if anything.
-    public Action<TestSite> Next { get; init; }
-
     // The work that colonists do in this test, if any.
     public Func<WorkTypeDef> Work { get; init; }
 
@@ -33,9 +30,6 @@ public static class RoofTests
 {
     private const int LongReach = 10;
 
-    // Long enough to see the roof before it collapses: 3 seconds at normal speed.
-    private const int TicksBeforeNext = 180;
-
     // Where the roof of the building test stops: colonists only have a few tiles to add.
     private const int BuiltRoofTiles = 8;
 
@@ -45,20 +39,11 @@ public static class RoofTests
     private const int WallX = -TestSite.RoofRadius;
     private const int NearWallX = LongReach;
 
-    // Kept between SetUp and Next, for the tests that remove something.
-    private static Thing toRemove;
-
     public static readonly IReadOnlyList<RoofTest> All =
     [
-        new("BigColumn.Test.Vanilla", "BigColumn.Test.Vanilla.Expected", Reach.VanillaTiles, SetUpColumnAndTemporaryOnes)
-        {
-            Next = site => site.RemoveTemporaryColumns(),
-        },
+        new("BigColumn.Test.Vanilla", "BigColumn.Test.Vanilla.Expected", Reach.VanillaTiles, SetUpColumnAlone),
 
-        new("BigColumn.Test.Longer", "BigColumn.Test.Longer.Expected", LongReach, SetUpColumnAndTemporaryOnes)
-        {
-            Next = site => site.RemoveTemporaryColumns(),
-        },
+        new("BigColumn.Test.Longer", "BigColumn.Test.Longer.Expected", LongReach, SetUpColumnAlone),
 
         new("BigColumn.Test.Building", "BigColumn.Test.Building.Expected", LongReach,
             site =>
@@ -71,21 +56,24 @@ public static class RoofTests
             Work = () => WorkTypeDefOf.Construction,
         },
 
-        new("BigColumn.Test.Removed", "BigColumn.Test.Removed.Expected", LongReach, SetUpColumnAndWall)
-        {
-            Next = _ => Remove(),
-        },
+        new("BigColumn.Test.Removed", "BigColumn.Test.Removed.Expected", LongReach,
+            // The wall keeps the roof linked to a roof holder once the column is gone. Otherwise, the game would make all of
+            // it collapse, whatever the distance.
+            site =>
+            {
+                Thing column = site.Spawn(ThingDefOf.Column, 0, 0);
+                site.Spawn(ThingDefOf.Wall, WallX, 0);
+                site.SpawnRoof(RoofDefOf.RoofConstructed,
+                    (x, z) => IsWithinLongReach(x, z) || Reach.IsWithin(x - WallX, z, Reach.VanillaRadius));
+                column.Destroy();
+            }),
 
         new("BigColumn.Test.Wall", "BigColumn.Test.Wall.Expected", LongReach,
             site =>
             {
                 site.Spawn(ThingDefOf.Wall, 0, 0);
-                site.SpawnTemporaryColumns();
-                site.SpawnRoof(RoofDefOf.RoofConstructed, (_, _) => true);
-            })
-        {
-            Next = site => site.RemoveTemporaryColumns(),
-        },
+                SpawnRoofToCheck(site);
+            }),
 
         new("BigColumn.Test.Mountain", "BigColumn.Test.Mountain.Expected", LongReach, SetUpRockToMine)
         {
@@ -97,13 +85,11 @@ public static class RoofTests
             site =>
             {
                 site.SpawnSelectedColumn();
-                toRemove = site.Spawn(ThingDefOf.Wall, NearWallX, 0);
+                Thing wall = site.Spawn(ThingDefOf.Wall, NearWallX, 0);
                 site.SpawnRoof(RoofDefOf.RoofConstructed, IsWithinLongReach);
                 BigColumnMod.UseTestSettings(Reach.VanillaTiles);
-            })
-        {
-            Next = _ => Remove(),
-        },
+                wall.Destroy();
+            }),
 
         // Near the column, a wall supports the roof too. Only the end of the roof, further than the vanilla distance, needs
         // the column.
@@ -135,15 +121,9 @@ public static class RoofTests
         },
     ];
 
-    private static RoofTest pendingTest;
-    private static TestSite pendingSite;
-    private static Game pendingGame;
-    private static int startTick;
-
     // Returns false when the test cannot start.
     public static bool Start(RoofTest test, Map map)
     {
-        Cancel();
         WorkTypeDef work = test.Work?.Invoke();
         if (work != null && !ColonistSetup.AnyCanDo(map, work))
         {
@@ -166,58 +146,26 @@ public static class RoofTests
             ColonistSetup.SendToWork(map);
         }
 
-        if (test.Next != null)
-        {
-            pendingTest = test;
-            pendingSite = site;
-            pendingGame = Current.Game;
-            startTick = Find.TickManager.TicksGame;
-        }
-
+        // The roof only collapses, and colonists only work, once the player unpauses the game.
+        Find.TickManager.Pause();
         return true;
-    }
-
-    // Forgets what the running test still had to do.
-    public static void Cancel()
-    {
-        pendingTest = null;
-        pendingSite = null;
-        pendingGame = null;
-    }
-
-    // Called every frame while the test tools are open.
-    public static void Update()
-    {
-        if (pendingTest == null || Find.TickManager.TicksGame - startTick < TicksBeforeNext)
-        {
-            return;
-        }
-
-        (RoofTest test, TestSite site, Game game) = (pendingTest, pendingSite, pendingGame);
-        Cancel();
-        if (game == Current.Game)
-        {
-            test.Next(site);
-        }
     }
 
     private static bool IsWithinLongReach(int x, int z) => Reach.IsWithin(x, z, Reach.Radius(LongReach));
 
-    private static void SetUpColumnAndTemporaryOnes(TestSite site)
+    private static void SetUpColumnAlone(TestSite site)
     {
         site.SpawnSelectedColumn();
-        site.SpawnTemporaryColumns();
-        site.SpawnRoof(RoofDefOf.RoofConstructed, (_, _) => true);
+        SpawnRoofToCheck(site);
     }
 
-    // The wall keeps the roof linked to a roof holder once the column is gone. Otherwise, the game would make all of it
-    // collapse, whatever the distance.
-    private static void SetUpColumnAndWall(TestSite site)
+    // Covers the whole square. The game only checks a roof when something that supports it is removed: this is what the
+    // temporary columns are for.
+    private static void SpawnRoofToCheck(TestSite site)
     {
-        toRemove = site.SpawnSelectedColumn();
-        site.Spawn(ThingDefOf.Wall, WallX, 0);
-        site.SpawnRoof(RoofDefOf.RoofConstructed,
-            (x, z) => IsWithinLongReach(x, z) || Reach.IsWithin(x - WallX, z, Reach.VanillaRadius));
+        site.SpawnTemporaryColumns();
+        site.SpawnRoof(RoofDefOf.RoofConstructed, (_, _) => true);
+        site.RemoveTemporaryColumns();
     }
 
     // The roof goes no further than the column supports it: without the mod, a part of it would collapse on the miners.
@@ -233,15 +181,5 @@ public static class RoofTests
         }
 
         site.SpawnRoof(RoofDefOf.RoofRockThick, IsWithinLongReach);
-    }
-
-    private static void Remove()
-    {
-        if (toRemove is { Destroyed: false })
-        {
-            toRemove.Destroy();
-        }
-
-        toRemove = null;
     }
 }

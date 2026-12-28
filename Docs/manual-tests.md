@@ -13,17 +13,17 @@ Run them before a release, and after an update of RimWorld. Write the results in
 
 ## Tests
 
-Each test runs with one button of the test tools. It resets everything, sets up its situation on free ground near the colony, moves the camera there, shows the roof, and shows the expected result in the window. What disappears by itself does so after 3 seconds at normal speed. The game must not be paused.
+Each test runs with one button of the test tools. It resets everything, sets up its situation on free ground near the colony, moves and zooms the camera to see all of it, shows the roof, and shows the expected result in the window. It then pauses the game: look at the roof, then unpause. Roof that has lost its support is already marked, but the game only makes it collapse once time runs.
 
 The tests run one at a time, and use their own distance, which is never saved. It applies to the whole map: the roof of the colony can collapse if it needs a longer one. The player's distance applies again once the test tools are closed, the mod's settings are opened or a save is loaded. This also ends the running test.
 
-1. **Vanilla distance.** At 6 tiles, the outer columns disappear: the roof outside the ring collapses, and the roof inside it stays.
-2. **Longer distance.** At 10 tiles, the ring is larger. The outer columns disappear: only the roof outside the ring, in the corners and along the edges, collapses.
+1. **Vanilla distance.** At 6 tiles, the roof outside the ring collapses, and the roof inside it stays.
+2. **Longer distance.** At 10 tiles, the ring is larger. Only the roof outside the ring, in the corners and along the edges, collapses.
 3. **Building roof.** At 10 tiles, colonists build roof up to the ring, and never outside it, although it is planned there too.
-4. **Column removed.** At 10 tiles, the column disappears: all the roof collapses, up to the edge of its ring, except within 6 tiles of the wall on the left.
-5. **Wall instead of a column.** At 10 tiles, with a wall in the middle, the columns disappear: only the roof within 6 tiles of the wall stays, as in the vanilla game.
+4. **Column removed.** At 10 tiles, the column in the middle has just been removed: all the roof collapses, except within 6 tiles of the wall on the left.
+5. **Wall instead of a column.** At 10 tiles, with a wall in the middle, only the roof within 6 tiles of the wall stays, as in the vanilla game.
 6. **Overhead mountain.** At 10 tiles, colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined. They do not remove any roof first.
-7. **Lower distance.** The distance has just been lowered from 10 to 6 tiles: nothing collapses at first. The wall on the right then disappears: the roof near it and outside the ring collapses. The rest stays, also outside the ring.
+7. **Lower distance.** The distance has just been lowered from 10 to 6 tiles, then a wall on the right was removed: the roof on the right, outside the ring, collapses. The rest stays, also outside the ring.
 8. **Smarter Deconstruction: column.** Optional. At 10 tiles, the column is marked to be deconstructed. A colonist first removes the end of the roof on the right, which only the column supports, then deconstructs the column. Nothing collapses.
 9. **Smarter Deconstruction: mining.** Optional. At 10 tiles, a colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.
 
