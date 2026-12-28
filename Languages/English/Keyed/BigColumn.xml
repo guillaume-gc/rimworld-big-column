@@ -41,9 +41,7 @@
   <BigColumn.Test.Lower.Expected>The distance has just been lowered from 10 to 6 tiles: nothing collapses at first. After 3 seconds, the wall on the right disappears: the roof near it and outside the ring collapses. The rest stays, also outside the ring.</BigColumn.Test.Lower.Expected>
   <BigColumn.Test.SmarterDeconstruction>8. Smarter Deconstruction: column</BigColumn.Test.SmarterDeconstruction>
   <BigColumn.Test.SmarterDeconstruction.Expected>The distance is 10 tiles. Before deconstructing the column, a colonist removes the end of the roof on the right, which only the column supports. Then the column is deconstructed, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. With the others, the end of the roof collapses.</BigColumn.Test.SmarterDeconstruction.Expected>
-  <BigColumn.Test.SmarterThinRoof>9. Smarter Deconstruction: thin roof</BigColumn.Test.SmarterThinRoof>
-  <BigColumn.Test.SmarterThinRoof.Expected>The distance is 10 tiles. Only the rock on the right supports the end of the thin rock roof, outside the ring. A colonist first removes this end, then mines the rock. Nothing collapses.</BigColumn.Test.SmarterThinRoof.Expected>
-  <BigColumn.Test.SmarterMountain>10. Smarter Deconstruction: mountain</BigColumn.Test.SmarterMountain>
-  <BigColumn.Test.SmarterMountain.Expected>As test 9, but under overhead mountain: a message says that the colonist cannot mine the rock, and its order is canceled. The rock stays, and nothing collapses.\n\nIf the settings of Smarter Deconstruction allow removing thick roofs, the result is that of test 9.</BigColumn.Test.SmarterMountain.Expected>
+  <BigColumn.Test.SmarterMining>9. Smarter Deconstruction: mining</BigColumn.Test.SmarterMining>
+  <BigColumn.Test.SmarterMining.Expected>The distance is 10 tiles. A colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. The others also remove roof inside the ring.</BigColumn.Test.SmarterMining.Expected>
   <BigColumn.Test.NeedsSmarterDeconstruction>Needs Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>

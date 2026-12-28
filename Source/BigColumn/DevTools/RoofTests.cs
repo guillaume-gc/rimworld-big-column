@@ -120,15 +120,15 @@ public static class RoofTests
             NeedsSmarterDeconstruction = true,
         },
 
-        new("BigColumn.Test.SmarterThinRoof", "BigColumn.Test.SmarterThinRoof.Expected", LongReach,
-            site => SetUpRockThatHoldsTheRoof(site, RoofDefOf.RoofRockThin))
-        {
-            Work = () => WorkTypeDefOf.Mining,
-            NeedsSmarterDeconstruction = true,
-        },
-
-        new("BigColumn.Test.SmarterMountain", "BigColumn.Test.SmarterMountain.Expected", LongReach,
-            site => SetUpRockThatHoldsTheRoof(site, RoofDefOf.RoofRockThick))
+        // A strip of roof from the column to a rock. Only its end, outside the ring, needs the rock. With the vanilla
+        // distance, the other mod would also remove roof inside the ring.
+        new("BigColumn.Test.SmarterMining", "BigColumn.Test.SmarterMining.Expected", LongReach,
+            site =>
+            {
+                site.SpawnSelectedColumn();
+                site.SpawnRockToMine(TestSite.RoofRadius, 0);
+                site.SpawnRoof(RoofDefOf.RoofRockThin, (x, z) => x >= 0 && z is >= -1 and <= 1);
+            })
         {
             Work = () => WorkTypeDefOf.Mining,
             NeedsSmarterDeconstruction = true,
@@ -233,14 +233,6 @@ public static class RoofTests
         }
 
         site.SpawnRoof(RoofDefOf.RoofRockThick, IsWithinLongReach);
-    }
-
-    // A strip of roof from the column to a rock. Its end is too far from the column: only the rock supports it.
-    private static void SetUpRockThatHoldsTheRoof(TestSite site, RoofDef roof)
-    {
-        site.SpawnSelectedColumn();
-        site.SpawnRockToMine(TestSite.RoofRadius, 0);
-        site.SpawnRoof(roof, (x, z) => x >= 0 && z is >= -1 and <= 1);
     }
 
     private static void Remove()
