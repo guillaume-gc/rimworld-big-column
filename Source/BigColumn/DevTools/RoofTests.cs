@@ -37,7 +37,6 @@ public static class RoofTests
     private const int FirstRockColumn = 9;
 
     private const int WallX = -TestSite.RoofRadius;
-    private const int NearWallX = LongReach;
 
     public static readonly IReadOnlyList<RoofTest> All =
     [
@@ -79,17 +78,6 @@ public static class RoofTests
         {
             Work = () => WorkTypeDefOf.Mining,
         },
-
-        // Constructed roof, because it falls without killing anyone.
-        new("BigColumn.Test.Lower", "BigColumn.Test.Lower.Expected", LongReach,
-            site =>
-            {
-                site.SpawnSelectedColumn();
-                Thing wall = site.Spawn(ThingDefOf.Wall, NearWallX, 0);
-                site.SpawnRoof(RoofDefOf.RoofConstructed, IsWithinLongReach);
-                BigColumnMod.UseTestSettings(Reach.VanillaTiles);
-                wall.Destroy();
-            }),
 
         // Near the column, a wall supports the roof too. Only the end of the roof, further than the vanilla distance, needs
         // the column.

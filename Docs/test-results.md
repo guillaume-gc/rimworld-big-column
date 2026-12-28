@@ -20,8 +20,7 @@ Not tested yet.
 | 4. Column removed | not run |
 | 5. Wall instead of a column | not run |
 | 6. Overhead mountain | not run |
-| 7. Lower distance | not run |
-| 8. Smarter Deconstruction: column (optional) | not run |
-| 9. Smarter Deconstruction: mining (optional) | not run |
-| 10. Gravship | not run |
-| 11. Very long distance | not run |
+| 7. Smarter Deconstruction: column (optional) | not run |
+| 8. Smarter Deconstruction: mining (optional) | not run |
+| 9. Gravship | not run |
+| 10. Very long distance | not run |

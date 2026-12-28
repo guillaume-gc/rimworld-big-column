@@ -6,7 +6,8 @@
   <BigColumn.Reach.Tooltip>Applies to every roof, including overhead mountain. In the vanilla game, this is 6 tiles.\n\nWalls, doors and rock always keep their vanilla distance.</BigColumn.Reach.Tooltip>
   <!-- {0} is the longest distance without this warning, 12. -->
   <BigColumn.LongReachWarning>Above {0} tiles, removing a column can freeze the game for a moment, and a lot of roof can collapse at once. Mods that predict collapses may not look that far.</BigColumn.LongReachWarning>
-  <BigColumn.LowerWarning>Before lowering this distance or removing the mod, add columns where the roof needs them. Roof that is too far from a support stays up at first, but can collapse when a support near it is removed.</BigColumn.LowerWarning>
+  <!-- {0} is the saved distance, in tiles. Only shown while the new one is lower. -->
+  <BigColumn.LowerWarning>Lower than the {0} tiles you had: roofs, including overhead mountain, may collapse. Not at once, but later, when a wall, rock or column near them is removed. Add columns first where the roof needs them.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Restore default settings</BigColumn.RestoreDefaults>
 
   <!-- Test tools, shown in development mode only. -->
@@ -36,11 +37,9 @@
   <BigColumn.Test.Wall.Expected>The distance is 10 tiles, but there is a wall in the middle. Unpause: only the roof within 6 tiles of the wall stays, as in the vanilla game.</BigColumn.Test.Wall.Expected>
   <BigColumn.Test.Mountain>6. Overhead mountain</BigColumn.Test.Mountain>
   <BigColumn.Test.Mountain.Expected>The distance is 10 tiles. Colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined. Colonists do not remove any roof first.</BigColumn.Test.Mountain.Expected>
-  <BigColumn.Test.Lower>7. Lower distance</BigColumn.Test.Lower>
-  <BigColumn.Test.Lower.Expected>The distance has just been lowered from 10 to 6 tiles, then a wall on the right was removed. Unpause: the roof on the right, outside the ring, collapses. The rest stays, also outside the ring.</BigColumn.Test.Lower.Expected>
-  <BigColumn.Test.SmarterDeconstruction>8. Smarter Deconstruction: column</BigColumn.Test.SmarterDeconstruction>
+  <BigColumn.Test.SmarterDeconstruction>7. Smarter Deconstruction: column</BigColumn.Test.SmarterDeconstruction>
   <BigColumn.Test.SmarterDeconstruction.Expected>The distance is 10 tiles. Before deconstructing the column, a colonist removes the end of the roof on the right, which only the column supports. Then the column is deconstructed, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. With the others, the end of the roof collapses.</BigColumn.Test.SmarterDeconstruction.Expected>
-  <BigColumn.Test.SmarterMining>9. Smarter Deconstruction: mining</BigColumn.Test.SmarterMining>
+  <BigColumn.Test.SmarterMining>8. Smarter Deconstruction: mining</BigColumn.Test.SmarterMining>
   <BigColumn.Test.SmarterMining.Expected>The distance is 10 tiles. A colonist removes the end of the roof on the right, only outside the ring, then mines the rock. The roof inside the ring stays, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. The others also remove roof inside the ring.</BigColumn.Test.SmarterMining.Expected>
   <BigColumn.Test.NeedsSmarterDeconstruction>Needs Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>
