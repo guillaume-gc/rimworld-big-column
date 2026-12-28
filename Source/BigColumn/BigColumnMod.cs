@@ -1,3 +1,4 @@
+using BigColumn.DevTools;
 using BigColumn.Logic;
 using UnityEngine;
 using Verse;
@@ -8,17 +9,43 @@ namespace BigColumn;
 // The game uses this class's name in the settings file's name: renaming it would reset the players' settings.
 public class BigColumnMod : Mod
 {
-    public static BigColumnSettings Settings { get; private set; }
+    // The player's settings, which the game saves.
+    private static BigColumnSettings playerSettings;
+
+    // The settings of the test tools, never saved. Null when they are not used.
+    private static BigColumnSettings testSettings;
+
+    // The settings that apply now: the only way to read them.
+    public static BigColumnSettings Settings => testSettings ?? playerSettings;
 
     public BigColumnMod(ModContentPack content) : base(content)
     {
-        Settings = GetSettings<BigColumnSettings>();
+        playerSettings = GetSettings<BigColumnSettings>();
+    }
+
+    // Replaces the settings that apply, until DropTestSettings.
+    internal static void UseTestSettings(int reachTiles)
+    {
+        testSettings = new BigColumnSettings { ReachTiles = reachTiles };
+        Columns.UpdateRings();
+    }
+
+    internal static void DropTestSettings()
+    {
+        if (testSettings != null)
+        {
+            testSettings = null;
+            Columns.UpdateRings();
+        }
     }
 
     public override string SettingsCategory() => "BigColumn.SettingsCategory".Translate();
 
     public override void DoSettingsWindowContents(Rect inRect)
     {
+        // This window shows and changes the player's settings, not those of a test.
+        TestToolsWindow.EndTest();
+
         var listing = new Listing_Standard();
         listing.Begin(inRect);
 
@@ -40,6 +67,12 @@ public class BigColumnMod : Mod
         if (listing.ButtonText("BigColumn.RestoreDefaults".Translate()))
         {
             Settings.RestoreDefaults();
+        }
+
+        if (Prefs.DevMode)
+        {
+            listing.GapLine();
+            TestToolsWindow.DoOpenButton(listing);
         }
 
         listing.End();

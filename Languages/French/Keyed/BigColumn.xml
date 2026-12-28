@@ -8,4 +8,40 @@
   <BigColumn.LongReachWarning>Au-delà de {0} cases, retirer une colonne peut figer le jeu un instant, et beaucoup de toit peut s'effondrer d'un coup. Les mods qui prévoient les effondrements peuvent ne pas regarder aussi loin.</BigColumn.LongReachWarning>
   <BigColumn.LowerWarning>Avant de réduire cette distance ou de retirer le mod, ajoutez des colonnes là où le toit en a besoin. Un toit trop loin d'un support tient d'abord, mais peut s'effondrer quand un support proche est retiré.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Rétablir les réglages par défaut</BigColumn.RestoreDefaults>
+
+  <!-- Test tools, shown in development mode only. -->
+  <BigColumn.TestTools>Outils de test (mode développement)</BigColumn.TestTools>
+  <BigColumn.TestTools.Open>Ouvrir les outils de test</BigColumn.TestTools.Open>
+  <BigColumn.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</BigColumn.TestTools.Open.Tooltip>
+  <BigColumn.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</BigColumn.TestTools.NeedGame>
+  <BigColumn.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils mettent à 20 les compétences de minage et de construction de tous vos colons, changent leurs priorités de travail, leurs emplois du temps et leurs zones autorisées, construisent sur un terrain libre, et plus encore.\n\nTant qu'ils sont ouverts, la distance du test s'applique à toute la carte : le toit de votre colonie peut s'effondrer s'il a besoin d'une distance plus longue.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</BigColumn.TestTools.Warning>
+  <BigColumn.TestTools.Description>Chaque test se lance avec un seul bouton, sur un terrain libre près de la colonie : comparez son résultat avec le résultat attendu affiché plus bas, puis lancez le suivant. Le jeu ne doit pas être en pause.</BigColumn.TestTools.Description>
+  <BigColumn.TestTools.Reset>Tout réinitialiser</BigColumn.TestTools.Reset>
+  <BigColumn.TestTools.BackToSettings>Retour aux réglages</BigColumn.TestTools.BackToSettings>
+  <!-- {0}: colonists on the map. {1} and {2}: those among them who can never do this work. -->
+  <BigColumn.TestTools.ResetDone>Tout est réinitialisé. Colons prêts : {0}. Incapables de miner : {1}. Incapables de construire : {2}.</BigColumn.TestTools.ResetDone>
+  <BigColumn.TestTools.NoRoom>Aucun terrain libre sur cette carte : le test a besoin d'un carré de 27 cases sur 27 en extérieur, sans eau ni bâtiment, hors de la zone de résidence.</BigColumn.TestTools.NoRoom>
+  <!-- {0} is the name of the work, such as "mine". -->
+  <BigColumn.TestTools.NoWorker>Aucun colon sur cette carte ne peut faire le travail de ce test : {0}.</BigColumn.TestTools.NoWorker>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <BigColumn.Test.Vanilla>1. Distance du jeu de base</BigColumn.Test.Vanilla>
+  <BigColumn.Test.Vanilla.Expected>La distance est de 6 cases. Après 3 secondes, les colonnes extérieures disparaissent : le toit hors du cercle s'effondre, et celui à l'intérieur reste.</BigColumn.Test.Vanilla.Expected>
+  <BigColumn.Test.Longer>2. Distance plus longue</BigColumn.Test.Longer>
+  <BigColumn.Test.Longer.Expected>La distance est de 10 cases, et le cercle est plus grand. Après 3 secondes, les colonnes extérieures disparaissent : seul le toit hors du cercle, dans les coins et le long des bords, s'effondre.</BigColumn.Test.Longer.Expected>
+  <BigColumn.Test.Building>3. Construction du toit</BigColumn.Test.Building>
+  <BigColumn.Test.Building.Expected>La distance est de 10 cases. Des colons viennent construire le toit jusqu'au cercle, et jamais au-delà, bien qu'il y soit prévu aussi.</BigColumn.Test.Building.Expected>
+  <BigColumn.Test.Removed>4. Colonne retirée</BigColumn.Test.Removed>
+  <BigColumn.Test.Removed.Expected>La distance est de 10 cases. Après 3 secondes, la colonne est déconstruite : tout le toit s'effondre, jusqu'au bord du cercle, sauf à moins de 6 cases du mur de gauche.</BigColumn.Test.Removed.Expected>
+  <BigColumn.Test.Wall>5. Mur au lieu d'une colonne</BigColumn.Test.Wall>
+  <BigColumn.Test.Wall.Expected>La distance est de 10 cases, mais il y a un mur au milieu. Après 3 secondes, les colonnes disparaissent : seul le toit à moins de 6 cases du mur reste, comme dans le jeu de base.</BigColumn.Test.Wall.Expected>
+  <BigColumn.Test.Mountain>6. Toit de montagne</BigColumn.Test.Mountain>
+  <BigColumn.Test.Mountain.Expected>La distance est de 10 cases. Des colons minent la roche de droite, sous la montagne : rien ne s'effondre, même une fois toute la roche minée.</BigColumn.Test.Mountain.Expected>
+  <BigColumn.Test.Lower>7. Distance réduite</BigColumn.Test.Lower>
+  <BigColumn.Test.Lower.Expected>La distance vient d'être réduite de 10 à 6 cases : rien ne s'effondre au début. Après 3 secondes, le mur de droite disparaît : le toit proche de lui et hors du cercle s'effondre. Le reste tient, même hors du cercle.</BigColumn.Test.Lower.Expected>
+  <BigColumn.Test.SmarterMining>8. Smarter Deconstruction : minage</BigColumn.Test.SmarterMining>
+  <BigColumn.Test.SmarterMining.Expected>La distance est de 10 cases. Des colons minent tout de suite la roche de droite : ils ne retirent pas de toit avant, aucun ordre n'est annulé, et rien ne s'effondre.\n\nIl faut une version de Smarter Deconstruction and Mining qui utilise la distance du jeu. Les autres échouent.</BigColumn.Test.SmarterMining.Expected>
+  <BigColumn.Test.SmarterDeconstruction>9. Smarter Deconstruction : colonne</BigColumn.Test.SmarterDeconstruction>
+  <BigColumn.Test.SmarterDeconstruction.Expected>La distance est de 10 cases. Avant de déconstruire la colonne, un colon retire le bout du toit à droite, que seule la colonne soutient. La colonne est ensuite déconstruite, et rien ne s'effondre.\n\nIl faut une version de Smarter Deconstruction and Mining qui utilise la distance du jeu. Avec les autres, le bout du toit s'effondre.</BigColumn.Test.SmarterDeconstruction.Expected>
+  <BigColumn.Test.NeedsSmarterDeconstruction>Nécessite Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>

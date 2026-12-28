@@ -8,4 +8,40 @@
   <BigColumn.LongReachWarning>Above {0} tiles, removing a column can freeze the game for a moment, and a lot of roof can collapse at once. Mods that predict collapses may not look that far.</BigColumn.LongReachWarning>
   <BigColumn.LowerWarning>Before lowering this distance or removing the mod, add columns where the roof needs them. Roof that is too far from a support stays up at first, but can collapse when a support near it is removed.</BigColumn.LowerWarning>
   <BigColumn.RestoreDefaults>Restore default settings</BigColumn.RestoreDefaults>
+
+  <!-- Test tools, shown in development mode only. -->
+  <BigColumn.TestTools>Test tools (development mode)</BigColumn.TestTools>
+  <BigColumn.TestTools.Open>Open the test tools</BigColumn.TestTools.Open>
+  <BigColumn.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</BigColumn.TestTools.Open.Tooltip>
+  <BigColumn.TestTools.NeedGame>Load a game to use the test tools.</BigColumn.TestTools.NeedGame>
+  <BigColumn.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they set the mining and construction skills of all your colonists to 20, change their work priorities, schedules and allowed areas, build on free ground, and more.\n\nWhile they are open, the distance of the test applies to the whole map: the roof of your colony can collapse if it needs a longer one.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</BigColumn.TestTools.Warning>
+  <BigColumn.TestTools.Description>Each test runs with one button on free ground near the colony: compare its result with the expected one shown below, then start the next one. The game must not be paused.</BigColumn.TestTools.Description>
+  <BigColumn.TestTools.Reset>Reset everything</BigColumn.TestTools.Reset>
+  <BigColumn.TestTools.BackToSettings>Back to the settings</BigColumn.TestTools.BackToSettings>
+  <!-- {0}: colonists on the map. {1} and {2}: those among them who can never do this work. -->
+  <BigColumn.TestTools.ResetDone>Everything is reset. Colonists ready: {0}. Unable to mine: {1}. Unable to build: {2}.</BigColumn.TestTools.ResetDone>
+  <BigColumn.TestTools.NoRoom>No free ground on this map: the test needs a square of 27 by 27 tiles outdoors, without water or buildings, outside the home area.</BigColumn.TestTools.NoRoom>
+  <!-- {0} is the name of the work, such as "mine". -->
+  <BigColumn.TestTools.NoWorker>No colonist on this map can do the work of this test: {0}.</BigColumn.TestTools.NoWorker>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <BigColumn.Test.Vanilla>1. Vanilla distance</BigColumn.Test.Vanilla>
+  <BigColumn.Test.Vanilla.Expected>The distance is 6 tiles. After 3 seconds, the outer columns disappear: the roof outside the ring collapses, and the roof inside it stays.</BigColumn.Test.Vanilla.Expected>
+  <BigColumn.Test.Longer>2. Longer distance</BigColumn.Test.Longer>
+  <BigColumn.Test.Longer.Expected>The distance is 10 tiles, and the ring is larger. After 3 seconds, the outer columns disappear: only the roof outside the ring, in the corners and along the edges, collapses.</BigColumn.Test.Longer.Expected>
+  <BigColumn.Test.Building>3. Building roof</BigColumn.Test.Building>
+  <BigColumn.Test.Building.Expected>The distance is 10 tiles. Colonists come to build roof up to the ring, and never outside it, although it is planned there too.</BigColumn.Test.Building.Expected>
+  <BigColumn.Test.Removed>4. Column removed</BigColumn.Test.Removed>
+  <BigColumn.Test.Removed.Expected>The distance is 10 tiles. After 3 seconds, the column is deconstructed: all the roof collapses, up to the edge of its ring, except within 6 tiles of the wall on the left.</BigColumn.Test.Removed.Expected>
+  <BigColumn.Test.Wall>5. Wall instead of a column</BigColumn.Test.Wall>
+  <BigColumn.Test.Wall.Expected>The distance is 10 tiles, but there is a wall in the middle. After 3 seconds, the columns disappear: only the roof within 6 tiles of the wall stays, as in the vanilla game.</BigColumn.Test.Wall.Expected>
+  <BigColumn.Test.Mountain>6. Overhead mountain</BigColumn.Test.Mountain>
+  <BigColumn.Test.Mountain.Expected>The distance is 10 tiles. Colonists mine the rock on the right, under overhead mountain: nothing collapses, even once all of it is mined.</BigColumn.Test.Mountain.Expected>
+  <BigColumn.Test.Lower>7. Lower distance</BigColumn.Test.Lower>
+  <BigColumn.Test.Lower.Expected>The distance has just been lowered from 10 to 6 tiles: nothing collapses at first. After 3 seconds, the wall on the right disappears: the roof near it and outside the ring collapses. The rest stays, also outside the ring.</BigColumn.Test.Lower.Expected>
+  <BigColumn.Test.SmarterMining>8. Smarter Deconstruction: mining</BigColumn.Test.SmarterMining>
+  <BigColumn.Test.SmarterMining.Expected>The distance is 10 tiles. Colonists mine the rock on the right at once: they do not remove any roof first, no order is canceled, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. The others fail.</BigColumn.Test.SmarterMining.Expected>
+  <BigColumn.Test.SmarterDeconstruction>9. Smarter Deconstruction: column</BigColumn.Test.SmarterDeconstruction>
+  <BigColumn.Test.SmarterDeconstruction.Expected>The distance is 10 tiles. Before deconstructing the column, a colonist removes the end of the roof on the right, which only the column supports. Then the column is deconstructed, and nothing collapses.\n\nThis needs a version of Smarter Deconstruction and Mining that uses the distance of the game. With the others, the end of the roof collapses.</BigColumn.Test.SmarterDeconstruction.Expected>
+  <BigColumn.Test.NeedsSmarterDeconstruction>Needs Smarter Deconstruction and Mining.</BigColumn.Test.NeedsSmarterDeconstruction>
 </LanguageData>
