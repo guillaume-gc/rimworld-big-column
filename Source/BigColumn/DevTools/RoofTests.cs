@@ -134,11 +134,6 @@ public static class RoofTests
 
         ColonistSetup.Reset(map);
         TestSite site = TestSite.Create(map);
-        if (site == null)
-        {
-            return false;
-        }
-
         BigColumnMod.UseTestSettings(test.ReachTiles);
         test.SetUp(site);
         if (work != null)

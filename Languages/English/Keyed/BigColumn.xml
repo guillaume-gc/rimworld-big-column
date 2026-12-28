@@ -14,13 +14,12 @@
   <BigColumn.TestTools.Open>Open the test tools</BigColumn.TestTools.Open>
   <BigColumn.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</BigColumn.TestTools.Open.Tooltip>
   <BigColumn.TestTools.NeedGame>Load a game to use the test tools.</BigColumn.TestTools.NeedGame>
-  <BigColumn.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they set the mining and construction skills of all your colonists to 20, change their work priorities, schedules and allowed areas, build on free ground, and more.\n\nWhile they are open, the distance of the test applies to the whole map: the roof of your colony can collapse if it needs a longer one.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</BigColumn.TestTools.Warning>
-  <BigColumn.TestTools.Description>Each test runs with one button on free ground near the colony, and pauses the game. Read the expected result below, look at the roof, then unpause the game and compare.</BigColumn.TestTools.Description>
+  <BigColumn.TestTools.Warning>The test tools will break this map: they delete blocks, spawn structures and modify colonists.\n\nOnly use them in a test colony, or save first.\n\nOpen the test tools?</BigColumn.TestTools.Warning>
+  <BigColumn.TestTools.Description>Each test runs with one button in the center of the map, and pauses the game. Read the expected result below, look at the roof, then unpause the game and compare.</BigColumn.TestTools.Description>
   <BigColumn.TestTools.Reset>Reset everything</BigColumn.TestTools.Reset>
   <BigColumn.TestTools.BackToSettings>Back to the settings</BigColumn.TestTools.BackToSettings>
   <!-- {0}: colonists on the map. {1} and {2}: those among them who can never do this work. -->
   <BigColumn.TestTools.ResetDone>Everything is reset. Colonists ready: {0}. Unable to mine: {1}. Unable to build: {2}.</BigColumn.TestTools.ResetDone>
-  <BigColumn.TestTools.NoRoom>No free ground on this map: the test needs a square of 27 by 27 tiles outdoors, without water or buildings, outside the home area.</BigColumn.TestTools.NoRoom>
   <!-- {0} is the name of the work, such as "mine". -->
   <BigColumn.TestTools.NoWorker>No colonist on this map can do the work of this test: {0}.</BigColumn.TestTools.NoWorker>
 

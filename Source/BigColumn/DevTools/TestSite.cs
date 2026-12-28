@@ -6,24 +6,18 @@ using Verse;
 
 namespace BigColumn.DevTools;
 
-// A square of open ground where a test runs. There is one at a time. It is not saved: after loading a save, what the test
-// added stays on the map.
+// A square in the center of the map where a test runs, on bare soil: everything that was there is deleted. There is one at a
+// time. It is not saved: after loading a save, what the test added stays on the map.
 public sealed class TestSite
 {
     // The roofed square goes this far from the center, in tiles: a little further than the longest distance of the tests.
     public const int RoofRadius = 12;
 
-    // One free tile around the roof.
+    // One free tile around the roof, where the colonists wait.
     private const int Radius = RoofRadius + 1;
-
-    // The game does not let anyone build near the edge of the map.
-    private const int MinDistanceToMapEdge = Radius + 10;
 
     // Half of the height that the camera shows, in tiles: the site is then next to the window of the test tools, not under it.
     private const float CameraSize = 24f;
-
-    // Looking at one cell out of this many, in each direction, is enough to find a center.
-    private const int SearchStep = 3;
 
     // With the center, columns at this distance support the whole square at the vanilla distance.
     private const int TemporaryColumnDistance = 8;
@@ -32,7 +26,6 @@ public sealed class TestSite
 
     private readonly Map map;
     private readonly IntVec3 center;
-    private readonly List<Thing> buildings = [];
     private readonly List<Thing> temporaryColumns = [];
 
     private TestSite(Map map, IntVec3 center)
@@ -46,22 +39,19 @@ public sealed class TestSite
 
     private CellRect Rect => CellRect.CenteredOn(center, Radius);
 
-    // Removes the previous site, and prepares a new one. Returns null, after telling the player why, when there is no room.
+    // Removes the previous site, and prepares a new one.
     public static TestSite Create(Map map)
     {
         Remove();
-        if (!TryFindCenter(map, out IntVec3 center))
-        {
-            Messages.Message("BigColumn.TestTools.NoRoom".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return null;
-        }
-
-        current = new TestSite(map, center);
+        current = new TestSite(map, map.Center);
         current.Clear();
+        current.MakeGroundSolid();
+        current.BringColonists();
         Find.PlaySettings.showRoofOverlay = true;
+
         // Closes the world view if needed, then zooms so that the whole site is visible.
-        CameraJumper.TryJump(center, map);
-        Find.CameraDriver.PanToMapLocAndSize(center.ToVector3Shifted(), CameraSize);
+        CameraJumper.TryJump(map.Center, map);
+        Find.CameraDriver.PanToMapLocAndSize(map.Center.ToVector3Shifted(), CameraSize);
         return current;
     }
 
@@ -85,7 +75,6 @@ public sealed class TestSite
             building.SetFactionDirect(Faction.OfPlayer);
         }
 
-        buildings.Add(building);
         return GenSpawn.Spawn(building, Cell(x, z), map);
     }
 
@@ -154,86 +143,69 @@ public sealed class TestSite
 
     private IntVec3 Cell(int x, int z) => center + new IntVec3(x, 0, z);
 
-    // Empties the site. The roof goes first, so that it does not collapse.
+    // Deletes everything on the site, except creatures. The roof goes first, so that it does not collapse.
     private void Clear()
     {
-        foreach (IntVec3 cell in Rect)
+        HashSet<IntVec3> markedBefore = map.roofCollapseBuffer.CellsMarkedToCollapse.ToHashSet();
+        CellRect rect = Rect;
+        foreach (IntVec3 cell in rect)
         {
             map.roofGrid.SetRoof(cell, null);
             map.areaManager.BuildRoof[cell] = false;
             map.areaManager.NoRoof[cell] = false;
             map.designationManager.TryRemoveDesignation(cell, DesignationDefOf.Mine);
+            cell.GetZone(map)?.RemoveCell(cell);
         }
 
-        foreach (Thing building in buildings)
+        // Some things of the map, such as steam geysers, cannot be destroyed otherwise.
+        Thing.allowDestroyNonDestroyable = true;
+        try
         {
-            DestroyIfPresent(building);
+            foreach (IntVec3 cell in rect)
+            {
+                foreach (Thing thing in cell.GetThingList(map).Where(IsDeleted).ToList())
+                {
+                    DestroyIfPresent(thing);
+                }
+            }
+        }
+        finally
+        {
+            Thing.allowDestroyNonDestroyable = false;
         }
 
-        buildings.Clear();
         temporaryColumns.Clear();
 
-        // What a test marked to collapse stays marked until the game is unpaused: it must not fall in the next test.
-        CellRect rect = Rect;
-        map.roofCollapseBuffer.CellsMarkedToCollapse.RemoveAll(cell => rect.Contains(cell));
+        // What a test marked to collapse stays marked until the game is unpaused: it must not fall in the next test. Nor must
+        // the roof next to the site, if something that was deleted supported it.
+        map.roofCollapseBuffer.CellsMarkedToCollapse.RemoveAll(
+            cell => rect.Contains(cell) || !markedBefore.Contains(cell));
+    }
 
-        // Also what the tests leave: the chunks of the mined rock, and the rubble of the collapsed roof.
+    private static bool IsDeleted(Thing thing) =>
+        thing.def.IsBlueprint
+        || thing.def.category is ThingCategory.Building or ThingCategory.Item or ThingCategory.Plant or ThingCategory.Filth;
+
+    // Nothing can be built on water or mud, and fog would hide the test.
+    private void MakeGroundSolid()
+    {
         foreach (IntVec3 cell in Rect)
         {
-            foreach (Thing thing in cell.GetThingList(map).Where(IsNatural).ToList())
-            {
-                DestroyIfPresent(thing);
-            }
+            map.terrainGrid.SetTerrain(cell, TerrainDefOf.Soil);
+            map.fogGrid.Unfog(cell);
         }
     }
 
-    private static bool IsNatural(Thing thing) => thing.def.category switch
+    // To the right side of the site, next to the roof but not under it: they start to work at once, even when the site is
+    // inside a mountain.
+    private void BringColonists()
     {
-        ThingCategory.Plant or ThingCategory.Filth => true,
-        ThingCategory.Building => thing.Faction == null,
-        _ => IsChunk(thing),
-    };
-
-    private static bool IsChunk(Thing thing) => thing.def.IsWithinCategory(ThingCategoryDefOf.Chunks);
-
-    // The nearest free ground to the colony.
-    private static bool TryFindCenter(Map map, out IntVec3 center)
-    {
-        IntVec3 colony = map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
-        foreach (IntVec3 cell in map.AllCells
-                     .Where(cell => cell.x % SearchStep == 0 && cell.z % SearchStep == 0
-                                    && cell.DistanceToEdge(map) >= MinDistanceToMapEdge)
-                     .OrderBy(cell => cell.DistanceToSquared(colony)))
+        List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned.ToList();
+        for (int i = 0; i < colonists.Count; i++)
         {
-            if (CellRect.CenteredOn(cell, Radius).Cells.All(siteCell => IsFree(siteCell, map)))
-            {
-                center = cell;
-                return true;
-            }
+            colonists[i].Position = Cell(Radius, i % Rect.Height - Radius);
+            colonists[i].Notify_Teleported();
         }
-
-        center = IntVec3.Invalid;
-        return false;
-    }
-
-    // Plants and stone chunks are allowed, since the site removes them.
-    private static bool IsFree(IntVec3 cell, Map map)
-    {
-        TerrainDef terrain = cell.GetTerrain(map);
-        return !cell.Fogged(map)
-               && !cell.Roofed(map)
-               && !terrain.IsWater
-               && !terrain.dangerous
-               && terrain.passability != Traversability.Impassable
-               && terrain.affordances.Contains(TerrainAffordanceDefOf.Heavy)
-               && !map.areaManager.Home[cell]
-               && cell.GetZone(map) == null
-               && cell.GetThingList(map).All(thing => thing.def.category switch
-               {
-                   ThingCategory.Building or ThingCategory.Pawn => false,
-                   ThingCategory.Item => IsChunk(thing),
-                   _ => true,
-               });
     }
 
     private static void DestroyIfPresent(Thing thing)

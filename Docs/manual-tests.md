@@ -6,14 +6,14 @@ Run them before a release, and after an update of RimWorld. Write the results in
 
 ## Setup
 
-- Use a test colony: the test tools change the colonists and the map. Launching the game with the `-quicktest` argument starts one directly.
+- Use a test colony: the test tools change the colonists, and delete everything in the center of the map, including the buildings and items of the colony. Launching the game with the `-quicktest` argument starts one directly.
 - Turn development mode on, and keep the debug log open (the bug icon): nothing may log an error.
 - No other mod than Harmony is needed. Smarter Deconstruction and Mining is optional: it only adds tests 8 and 9, and the others give the same result with it. Use a version that takes the distance of the game into account, such as [this fork](https://github.com/guillaume-gc/SmarterDeconstructionAndMining/tree/use-game-roof-support-check), with its default settings. With another version, tests 6, 8 and 9 fail.
 - Open the test tools with the button in Options > Mod options > Big Column. The button is only shown in development mode.
 
 ## Tests
 
-Each test runs with one button of the test tools. It resets everything, sets up its situation on free ground near the colony, moves and zooms the camera to see all of it, shows the roof, and shows the expected result in the window. It then pauses the game: look at the roof, then unpause. Roof that has lost its support is already marked, but the game only makes it collapse once time runs.
+Each test runs with one button of the test tools. It resets everything, deletes everything in a square of 27 by 27 tiles in the center of the map, sets up its situation there, moves the colonists next to it, moves and zooms the camera to see all of it, shows the roof, and shows the expected result in the window. It then pauses the game: look at the roof, then unpause. Roof that has lost its support is already marked, but the game only makes it collapse once time runs.
 
 The tests run one at a time, and use their own distance, which is never saved. It applies to the whole map: the roof of the colony can collapse if it needs a longer one. The player's distance applies again once the test tools are closed, the mod's settings are opened or a save is loaded. This also ends the running test.
 
@@ -50,4 +50,4 @@ Only the close button closes the window, not Escape or Enter, because closing it
 
 - **"Reset everything"**: removes what the last test added, and applies the default distance while the test tools are open, without changing the player's. It sets the time to 6 in the morning of the same day. It sets up every colonist of the map, selected or not: it heals them (their implants stay), ends their mental breaks, fills their needs, undrafts them, gives them the default schedule and no allowed area, sets mining and construction to the highest priority, and raises these two skills to 20. A message says how many colonists are ready, and how many can never mine or build. The skills, priorities, schedules and allowed areas are never set back.
 - **"Back to the settings"**: closes the test tools and opens the mod's settings, which pause the game.
-- **The buttons of the tests**: see [Tests](#tests). Each one first does what "Reset everything" does. A test needs a free square of 27 by 27 tiles outdoors, and at least one colonist who can do its work, if it has any. Otherwise, a message says so.
+- **The buttons of the tests**: see [Tests](#tests). Each one first does what "Reset everything" does. A test that needs work done needs at least one colonist who can do it. Otherwise, a message says so.

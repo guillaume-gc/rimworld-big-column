@@ -14,13 +14,12 @@
   <BigColumn.TestTools.Open>Ouvrir les outils de test</BigColumn.TestTools.Open>
   <BigColumn.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</BigColumn.TestTools.Open.Tooltip>
   <BigColumn.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</BigColumn.TestTools.NeedGame>
-  <BigColumn.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils mettent à 20 les compétences de minage et de construction de tous vos colons, changent leurs priorités de travail, leurs emplois du temps et leurs zones autorisées, construisent sur un terrain libre, et plus encore.\n\nTant qu'ils sont ouverts, la distance du test s'applique à toute la carte : le toit de votre colonie peut s'effondrer s'il a besoin d'une distance plus longue.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</BigColumn.TestTools.Warning>
-  <BigColumn.TestTools.Description>Chaque test se lance avec un seul bouton, sur un terrain libre près de la colonie, et met le jeu en pause. Lisez le résultat attendu plus bas, regardez le toit, puis reprenez la partie et comparez.</BigColumn.TestTools.Description>
+  <BigColumn.TestTools.Warning>Les outils de test vont casser cette carte : ils suppriment des blocs, créent des structures et modifient les colons.\n\nUtilisez-les seulement dans une colonie de test, ou sauvegardez d'abord.\n\nOuvrir les outils de test ?</BigColumn.TestTools.Warning>
+  <BigColumn.TestTools.Description>Chaque test se lance avec un seul bouton, au centre de la carte, et met le jeu en pause. Lisez le résultat attendu plus bas, regardez le toit, puis reprenez la partie et comparez.</BigColumn.TestTools.Description>
   <BigColumn.TestTools.Reset>Tout réinitialiser</BigColumn.TestTools.Reset>
   <BigColumn.TestTools.BackToSettings>Retour aux réglages</BigColumn.TestTools.BackToSettings>
   <!-- {0}: colonists on the map. {1} and {2}: those among them who can never do this work. -->
   <BigColumn.TestTools.ResetDone>Tout est réinitialisé. Colons prêts : {0}. Incapables de miner : {1}. Incapables de construire : {2}.</BigColumn.TestTools.ResetDone>
-  <BigColumn.TestTools.NoRoom>Aucun terrain libre sur cette carte : le test a besoin d'un carré de 27 cases sur 27 en extérieur, sans eau ni bâtiment, hors de la zone de résidence.</BigColumn.TestTools.NoRoom>
   <!-- {0} is the name of the work, such as "mine". -->
   <BigColumn.TestTools.NoWorker>Aucun colon sur cette carte ne peut faire le travail de ce test : {0}.</BigColumn.TestTools.NoWorker>
 
